@@ -1082,5 +1082,55 @@
       "at": "2026-10-24T13:22:38.8321479Z",
       "endpoint": null
     }
+  },
+  "https://stuff.interfree.ca/2026/11/30/running-your-own-search-engine.html": {
+    "https://www.you.com/": {
+      "at": "2026-11-30T15:18:00.5619813Z",
+      "status": 0,
+      "endpoint": null,
+      "note": "no endpoint advertised"
+    },
+    "https://serper.dev/": {
+      "at": "2026-11-30T15:18:00.5619813Z",
+      "status": 0,
+      "endpoint": null,
+      "note": "no endpoint advertised"
+    },
+    "https://www.tavily.com/": {
+      "at": "2026-11-30T15:18:00.5619813Z",
+      "status": 0,
+      "endpoint": null,
+      "note": "no endpoint advertised"
+    },
+    "https://github.com/fastfinge/searxng-extras": {
+      "at": "2026-11-30T15:18:00.5619813Z",
+      "status": 0,
+      "endpoint": null,
+      "note": "no endpoint advertised"
+    },
+    "https://docs.searxng.org/": {
+      "at": "2026-11-30T15:18:00.5619813Z",
+      "status": 0,
+      "endpoint": null,
+      "note": "no endpoint advertised"
+    },
+    "https://www.linkup.so/": {
+      "at": "2026-11-30T15:18:00.5619813Z",
+      "status": 0,
+      "endpoint": null,
+      "note": "no endpoint advertised"
+    },
+    "https://nogon.eu/": {
+      "at": "2026-11-30T15:18:00.5619813Z",
+      "status": 0,
+      "endpoint": null,
+      "note": "no endpoint advertised"
+    },
+    "https://www.querit.ai/": {
+      "at": "2026-11-30T15:18:00.5619813Z",
+      "status": 0,
+      "endpoint": null,
+      "note": "no endpoint advertised"
+    }
   }
 }
