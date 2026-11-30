@@ -5,6 +5,8 @@ Tags:
 Announce: [bluesky, fedi]
 Lead: I was a happy Kagi customer for years. But when they made changes to their account system, I had to leave in a hurry. This is where I went.
 
+Bluesky: https://bsky.app/profile/fastfinge.interfree.ca/post/3n3jznz2fgk2e
+Fedi: https://fed.interfree.ca/notes/au6z7f9o8h0xq4kv
 ---
 I completely stopped using any of the major search engines in 2021, and I never looked back. The Big three, often called GBY (Google, Bing, and Yandex) were serving me increasingly poorly as time went on, and I became more and more uncomfortable with the stranglehold they were having on the web.  I was lured in by the promise of Kagi: an ad free search experience, where you pay, and thus you are the customer, instead of the product sold to advertisers. 
 
