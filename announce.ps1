@@ -229,17 +229,42 @@ $atprotoHandle = if ($settings -match '(?m)^AtprotoHandle:\s*(.+)$') { $Matches[
 # is the only route -- which is how this site's handle is set up anyway.
 function Resolve-AtprotoHandle {
     param([string]$Handle)
-    try {
-        $did = ([string](Invoke-RestMethod -Uri "https://$Handle/.well-known/atproto-did" -TimeoutSec 30)).Trim()
-        if ($did -like 'did:*') { return $did }
+    $problems = @()
+
+    # The web file, retried: a CI runner's first request to the handle's host
+    # has failed transiently while working fine from everywhere else.
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        try {
+            $did = ([string](Invoke-RestMethod -Uri "https://$Handle/.well-known/atproto-did" -TimeoutSec 30)).Trim()
+            if ($did -like 'did:*') { return $did }
+            $problems += "well-known returned '$did'"
+            break
+        }
+        catch {
+            $problems += "well-known attempt ${attempt}: $($_.Exception.Message)"
+            if ($attempt -lt 3) { Start-Sleep -Seconds (2 * $attempt) }
+        }
     }
-    catch { }
+
+    # The _atproto TXT record. Resolve-DnsName only exists on Windows; anywhere
+    # else (CI) ask over DNS-over-HTTPS, which works from any platform.
+    $txt = $null
     if (Get-Command Resolve-DnsName -ErrorAction SilentlyContinue) {
         $txt = Resolve-DnsName -Name "_atproto.$Handle" -Type TXT -ErrorAction SilentlyContinue |
             ForEach-Object { $_.Strings } | Where-Object { $_ -like 'did=*' } | Select-Object -First 1
-        if ($txt) { return $txt.Substring(4) }
     }
-    throw "Could not resolve $Handle to a DID: no https://$Handle/.well-known/atproto-did and no usable _atproto TXT record."
+    if (-not $txt) {
+        try {
+            $answer = Invoke-RestMethod -Uri "https://cloudflare-dns.com/dns-query?name=_atproto.$Handle&type=TXT" `
+                -Headers @{ Accept = 'application/dns-json' } -TimeoutSec 30
+            $txt = @($answer.Answer) | ForEach-Object { ([string]$_.data).Trim('"') } |
+                Where-Object { $_ -like 'did=*' } | Select-Object -First 1
+        }
+        catch { $problems += "DNS-over-HTTPS: $($_.Exception.Message)" }
+    }
+    if ($txt) { return $txt.Substring(4) }
+
+    throw "Could not resolve $Handle to a DID: no https://$Handle/.well-known/atproto-did and no usable _atproto TXT record. ($($problems -join '; '))"
 }
 
 # The PDS is whichever server the DID document names, as in standardsite.ps1.
@@ -322,6 +347,7 @@ if (-not $Publish) {
 $posts = Get-ChildItem -Path $PostsPath -Filter '*.md' -Recurse -File
 $pending = 0
 $done = 0
+$failed = 0
 
 foreach ($file in $posts) {
     $fm = Read-FrontMatter $file.FullName
@@ -378,7 +404,19 @@ foreach ($file in $posts) {
             }
         }
 
-        $postedUrl = & $def.Post $text ([pscustomobject]@{ Title = $title; Lead = $lead; Url = $url })
+        # Not fatal either, for the same reason: a failure on one network must
+        # not stop the others, nor make CI skip committing back the URLs that
+        # did get posted. Nothing is recorded for this target, so the next run
+        # retries it.
+        try {
+            $postedUrl = & $def.Post $text ([pscustomobject]@{ Title = $title; Lead = $lead; Url = $url })
+        }
+        catch {
+            $failed++
+            $message = "$($file.Name): posting to $name failed, will retry next run: $($_.Exception.Message)"
+            if ($env:GITHUB_ACTIONS) { Write-Host "::error::$message" } else { Write-Warning $message }
+            continue
+        }
 
         # Write back immediately. If this fails the URL is only in this console,
         # so surface it loudly rather than letting the next run post a duplicate.
@@ -405,7 +443,7 @@ if ($pending -eq 0) {
     Write-Host 'Nothing to announce.' -ForegroundColor Green
 }
 elseif ($Publish) {
-    Write-Host "Announced $done of $pending." -ForegroundColor Green
+    Write-Host "Announced $done of $pending." -ForegroundColor $(if ($failed) { 'Yellow' } else { 'Green' })
     Write-Host 'Rebuild and deploy to wire up the comment widgets.'
 }
 else {
