@@ -5,6 +5,8 @@ Tags:
 Lead: In an Endless Fediverse thread responding to the latest anti-AI screed complaining about the blindness community, an interesting question came up.  If accessibility has a cost, how much is too much? I sat with the question to determine my own thoughts on the matter.
 Announce: [fedi, bluesky]
 
+Fedi: https://fed.interfree.ca/notes/aubht67d9m61hw48
+Bluesky: https://bsky.app/profile/fastfinge.interfree.ca/post/3n3rxzotwoc2r
 ---
 ## Introduction ##
 
