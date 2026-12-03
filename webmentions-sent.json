@@ -1132,5 +1132,19 @@
       "endpoint": null,
       "note": "no endpoint advertised"
     }
+  },
+  "https://stuff.interfree.ca/2026/12/03/the-theoretical-cost-of-accessibility.html": {
+    "https://overlayfactsheet.com/en": {
+      "status": 0,
+      "at": "2026-12-03T19:09:53.7590413Z",
+      "note": "no endpoint advertised",
+      "endpoint": null
+    },
+    "https://toot.cafe/@matt/117717402345966956": {
+      "status": 0,
+      "at": "2026-12-03T19:09:53.7590413Z",
+      "note": "no endpoint advertised",
+      "endpoint": null
+    }
   }
 }
