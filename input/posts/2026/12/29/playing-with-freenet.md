@@ -5,6 +5,8 @@ Tags:
 Lead: Now that freenet 1.0 is out, I thought it was time to investigate what it offers.
 Announce: [fedi, bluesky]
 
+Fedi: https://fed.interfree.ca/notes/avcq11gt40rzynty
+Bluesky: https://bsky.app/profile/fastfinge.interfree.ca/post/3n5tiib2pws2x
 ---
 
 Freenet promises a completely distributed network, where anyone can host without needing a server, all communication is encrypted, and anyone can create an app or website.  On top of that, they've done at least some thinking about moderation. Channels can have people banned, you can block people, and you don't have to mirror or host things you're not using yourself.  If nobody is using something, it slowly falls off the network.
