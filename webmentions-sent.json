@@ -1146,5 +1146,13 @@
       "note": "no endpoint advertised",
       "endpoint": null
     }
+  },
+  "https://stuff.interfree.ca/2026/12/29/playing-with-freenet.html": {
+    "https://github.com/fastfinge/river-irc-gateway": {
+      "endpoint": null,
+      "at": "2026-12-29T20:27:21.5507859Z",
+      "status": 0,
+      "note": "no endpoint advertised"
+    }
   }
 }
