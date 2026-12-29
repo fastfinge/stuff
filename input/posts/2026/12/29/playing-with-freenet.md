@@ -1,10 +1,12 @@
 Title: Playing With Freenet
 Published: 2026-12-29
 Tags:
--articles
+ -articles
 Lead: Now that freenet 1.0 is out, I thought it was time to investigate what it offers.
 Announce: [fedi, bluesky]
+
 ---
+
 Freenet promises a completely distributed network, where anyone can host without needing a server, all communication is encrypted, and anyone can create an app or website.  On top of that, they've done at least some thinking about moderation. Channels can have people banned, you can block people, and you don't have to mirror or host things you're not using yourself.  If nobody is using something, it slowly falls off the network.
 
 Accessibility is okay in most of the default apps. Not perfect, but fine. However, the protocols are fully open, documented, and easy to develop for.  Once you're running a freenet node, apps can be written to interact with anything using any technology you want.  
