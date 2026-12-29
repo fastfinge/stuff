@@ -563,3 +563,11 @@ post that was announced after its record was written shows up as an `update`
 of `bskyPostRef`.
 
 Not done yet: the publication `icon` (needs a blob upload) and `coverImage`.
+
+## Hive mirror
+
+This repository is also published on Hive, a git forge on Freenet: http://127.0.0.1:7509/v1/contract/web/AqiX61ZEVgTVWudkbTqDv8w57vsQ24ZhjytEGVwzas7A/#/h/FB5tNuSq23W7MxBPhnJkne8zCPVoXtL5AmHvyZ7is2sW/stuff
+
+Clone it from the Freenet network with:
+
+    git clone hive://FB5tNuSq23W7MxBPhnJkne8zCPVoXtL5AmHvyZ7is2sW/stuff
